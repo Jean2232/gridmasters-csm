@@ -1,0 +1,7 @@
+const PRIMARY_PANEL_ORIGIN = 'https://gridmasters.xyz';
+const DEFAULT_PANEL_ORIGINS = [PRIMARY_PANEL_ORIGIN];
+
+module.exports = {
+  PRIMARY_PANEL_ORIGIN,
+  DEFAULT_PANEL_ORIGINS,
+};

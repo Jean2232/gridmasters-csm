@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRID Masters Carset Installer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="custom-titlebar">
+      <div class="titlebar-drag-region">
+        <span>GRIDMASTERS Carset Manager</span>
+      </div>
+      <div class="titlebar-controls">
+        <button id="btnMinimize" class="control-btn" title="Minimizar">
+          <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="4" width="8" height="1" fill="currentColor"/></svg>
+        </button>
+        <button id="btnMaximize" class="control-btn" title="Maximizar">
+          <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        </button>
+        <button id="btnClose" class="control-btn close-btn" title="Fechar">
+          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8m0-8L1 9" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+      </div>
+    </div>
+    
+    <header class="top-nav">
+      <div class="logo">
+        <img src="../logo.png" alt="GridMasters" class="logo-image">
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-red btn-small" id="refreshButton">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px; vertical-align: text-bottom;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          ATUALIZAR
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <section class="setup-alert hidden" id="setupAlert">
+        <div class="alert-header">
+          <h3>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            Configuração Necessária
+          </h3>
+          <p>Verifique a detecção da pasta do Automobilista 2 ou a conexão com o painel.</p>
+        </div>
+        <div class="alert-grid">
+          <div class="alert-box">
+            <div class="box-head">
+              <label>Pasta do Jogo</label>
+              <span id="gamePathStatus" class="status-badge warn">Pendente</span>
+            </div>
+            <div class="path-value" id="gameDirectoryValue">Não definida</div>
+            <div class="action-row mt-2">
+              <button class="btn btn-outline btn-small" id="detectButton">Auto Detectar</button>
+              <button class="btn btn-outline btn-small" id="browseButton">Procurar Manualmente</button>
+            </div>
+          </div>
+          <div class="alert-box">
+            <div class="box-head">
+              <label>Conexão API</label>
+            </div>
+            <div class="path-value" id="panelOriginValue">Buscando...</div>
+            <div class="path-value subtle mt-2" id="catalogUrlValue">Aguardando...</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-title">
+        <span class="eyebrow">— TEMPORADA ATUAL</span>
+        <h2>CARSETS DISPONÍVEIS</h2>
+      </div>
+
+      <div class="callout error hidden" id="catalogError"></div>
+      
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <strong>Nenhum campeonato encontrado.</strong>
+        <span>Os carsets publicados no painel aparecerão aqui automaticamente.</span>
+      </div>
+
+      <div class="grid-container" id="packagesGrid"></div>
+
+      <div class="orphans-section hidden" id="orphansSection">
+        <div class="section-title mt-4">
+          <span class="eyebrow">— LOCAIS</span>
+          <h2>INSTALAÇÕES ÓRFÃS</h2>
+        </div>
+        <div class="grid-container" id="orphansGrid"></div>
+      </div>
+    </main>
+
+    <footer class="progress-bar-container hidden" id="progressStrip">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <div class="progress-details">
+        <div>
+          <strong id="progressTitle">Instalando...</strong>
+          <span id="progressMeta" class="ml-2">Aguardando</span>
+        </div>
+        <div class="progress-percent" id="progressPercent">0%</div>
+      </div>
+    </footer>
+
+    <div class="toast hidden" id="toast"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
